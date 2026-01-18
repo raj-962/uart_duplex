@@ -1,0 +1,29 @@
+read_verilog BaudGenR.v
+read_verilog BaudGenT.v
+read_verilog DeFrame.v
+read_verilog Duplex.v
+read_verilog ErrorCheck.v
+read_verilog Parity.v
+read_verilog PISO.v
+read_verilog RxUnit.v
+read_verilog SIPO.v
+read_verilog TxUnit.v
+
+hierarchy -check -top Duplex
+
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+
+abc        ;# <--- FIXED HERE
+
+opt_clean
+stat
+check
+
+write_verilog Duplex_synth.v
